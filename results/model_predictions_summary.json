@@ -1,0 +1,14 @@
+{
+  "model": "PubMedBERT",
+  "model_key": "pubmedbert",
+  "entity_source": "predicted",
+  "threshold": 0.7,
+  "records_scanned": 6089,
+  "pairs_classified": 64435,
+  "unique_predictions": 9961,
+  "by_relation": {
+    "CAUSES": 9757,
+    "TREATS": 170,
+    "ASSOCIATED": 34
+  }
+}

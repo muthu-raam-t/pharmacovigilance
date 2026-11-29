@@ -81,25 +81,29 @@
   },
   "neo4j": {
     "nodes": {
-      "Drug": 3351,
+      "Drug": 3460,
       "SideEffect": 6123,
-      "Disease": 5266
+      "Disease": 5853
     },
     "relationships": {
       "CAUSES": 158095,
       "CAUSES_CONDITION": 9292,
       "ASSOCIATED_WITH": 1217,
-      "MODEL_PREDICTED": 15687,
+      "MODEL_PREDICTED": 9961,
       "TREATS_CONDITION": 203
     },
     "model_predicted": {
       "CAUSES": {
-        "count": 15596,
-        "mean_confidence": 0.8716
+        "count": 9757,
+        "mean_confidence": 0.9801
       },
       "ASSOCIATED": {
-        "count": 91,
-        "mean_confidence": 0.6812
+        "count": 34,
+        "mean_confidence": 0.8453
+      },
+      "TREATS": {
+        "count": 170,
+        "mean_confidence": 0.9469
       }
     }
   }
