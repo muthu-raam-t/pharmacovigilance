@@ -4,3 +4,4 @@ RoBERTa,roberta,roberta-base,0.9648,0.8355,0.8627,0.8489,0.8580,0.8568,0.8580,0.
 SciBERT,scibert,allenai/scibert_scivocab_uncased,0.9662,0.8424,0.8676,0.8548,0.8667,0.8668,0.8667,0.8666,0.5487,0.6242,0.5840
 BioBERT,biobert,dmis-lab/biobert-base-cased-v1.2,0.9669,0.8409,0.8762,0.8582,0.8584,0.8576,0.8584,0.8576,0.5564,0.6096,0.5818
 PubMedBERT,pubmedbert,microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext,0.9700,0.8549,0.8876,0.8710,0.8704,0.8709,0.8704,0.8705,0.5810,0.6539,0.6153
+Bio-Ensemble,bio_ensemble,pubmedbert+scibert+biobert,0.9715,0.8708,0.8907,0.8807,0.8761,0.8759,0.8761,0.8759,0.5939,0.6469,0.6192
