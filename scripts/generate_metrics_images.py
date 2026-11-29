@@ -3,6 +3,8 @@ into results/figures/, matching the exact columns of Slide 22 and Slide 23 in th
 
   * comparison_table_ner.png : Model | Accuracy | Precision | Recall | F1
   * comparison_table_re.png  : Model | Accuracy | Precision | Recall | F1
+  * comparison_table_e2e.png : Model | Precision | Recall | F1
+  * f1_comparison_bars.png   : NER F1 and RE F1 across backbones (+ Bio-Ensemble if present)
 """
 import csv
 import sys
@@ -18,13 +20,21 @@ import pv_config as cfg  # noqa: E402
 
 CSV_PATH = cfg.RESULTS_DIR / "model_comparison.csv"
 OUT_DIR = cfg.RESULTS_DIR / "figures"
-ORDER = ["BERT-base", "RoBERTa", "BioBERT", "SciBERT", "PubMedBERT"]
+ORDER = ["BERT-base", "RoBERTa", "BioBERT", "SciBERT", "PubMedBERT", "Bio-Ensemble"]
 
 
 def load_rows():
     with open(CSV_PATH, newline="") as f:
         rows = list(csv.DictReader(f))
     return sorted(rows, key=lambda r: ORDER.index(r["model_name"]) if r["model_name"] in ORDER else 99)
+
+
+def _isnum(v):
+    try:
+        float(v)
+        return True
+    except (TypeError, ValueError):
+        return False
 
 
 def _get_val(row, primary_key, fallback_key=None):
@@ -50,7 +60,7 @@ def table_image(rows, columns, title, accent, out_name, highlight_col):
         data.append(row_cells)
 
     n = len(rows)
-    fig, ax = plt.subplots(figsize=(1.8 + 1.55 * len(columns), 0.55 * n + 1.3))
+    fig, ax = plt.subplots(figsize=(1.9 + 1.55 * len(columns), 0.55 * n + 1.3))
     ax.axis("off")
     ax.set_title(title, fontsize=14, fontweight="bold", pad=12, loc="left")
     table = ax.table(cellText=data, colLabels=header, cellLoc="center", loc="center")
@@ -80,19 +90,11 @@ def table_image(rows, columns, title, accent, out_name, highlight_col):
     print(f"Saved {out}")
 
 
-def _isnum(v):
-    try:
-        float(v)
-        return True
-    except (TypeError, ValueError):
-        return False
-
-
 def f1_bars(rows):
     names = [r["model_name"] for r in rows]
     series = [("NER F1", "ner_f1", None, "#2E5C8A"),
               ("RE F1", "re_f1", "re_weighted_f1", "#8A4C2E")]
-    fig, ax = plt.subplots(figsize=(9.5, 5))
+    fig, ax = plt.subplots(figsize=(10.5, 5))
     width = 0.32
     for k, (label, col, fb, color) in enumerate(series):
         xs = [i + (k - 0.5) * width for i in range(len(names))]
@@ -118,7 +120,6 @@ if __name__ == "__main__":
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rows = load_rows()
 
-    # Slide 22 format: Model | Accuracy | Precision | Recall | F1
     table_image(rows, [
         ("Accuracy", "ner_accuracy", None),
         ("Precision", "ner_precision", None),
@@ -126,7 +127,6 @@ if __name__ == "__main__":
         ("F1", "ner_f1", None),
     ], "Results: Named Entity Recognition (test set)", "#2E5C8A", "comparison_table_ner.png", "ner_f1")
 
-    # Slide 23 format: Model | Accuracy | Precision | Recall | F1 (5 Transformer models only)
     table_image(rows, [
         ("Accuracy", "re_accuracy", None),
         ("Precision", "re_precision", "re_weighted_f1"),
@@ -134,7 +134,6 @@ if __name__ == "__main__":
         ("F1", "re_f1", "re_weighted_f1"),
     ], "Results: Relation Extraction (test set)", "#8A4C2E", "comparison_table_re.png", "re_f1")
 
-    # Optional End-to-End table
     table_image(rows, [
         ("Precision", "e2e_precision", None),
         ("Recall", "e2e_recall", None),
