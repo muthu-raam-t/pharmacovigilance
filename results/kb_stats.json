@@ -1,0 +1,106 @@
+{
+  "dataset": {
+    "train": {
+      "records": 4872,
+      "by_source": {
+        "ADE": 3350,
+        "BC5CDR": 1209,
+        "BioRED": 313
+      },
+      "entities": {
+        "Chemical": 17628,
+        "Disease": 17880,
+        "Organism": 1083,
+        "Gene": 4702,
+        "Variant": 1111,
+        "CellLine": 131
+      },
+      "relations": {
+        "CAUSES": 20871,
+        "ASSOCIATED": 18600,
+        "TREATS": 618
+      }
+    },
+    "val": {
+      "records": 609,
+      "by_source": {
+        "ADE": 418,
+        "BC5CDR": 145,
+        "BioRED": 46
+      },
+      "entities": {
+        "Chemical": 2099,
+        "Disease": 2191,
+        "Gene": 698,
+        "CellLine": 22,
+        "Variant": 116,
+        "Organism": 128
+      },
+      "relations": {
+        "CAUSES": 2499,
+        "ASSOCIATED": 2491,
+        "TREATS": 111
+      }
+    },
+    "test": {
+      "records": 608,
+      "by_source": {
+        "BC5CDR": 146,
+        "ADE": 425,
+        "BioRED": 37
+      },
+      "entities": {
+        "Chemical": 2049,
+        "Disease": 2079,
+        "Gene": 550,
+        "Variant": 101,
+        "Organism": 124,
+        "CellLine": 13
+      },
+      "relations": {
+        "CAUSES": 2384,
+        "ASSOCIATED": 1563,
+        "TREATS": 27
+      }
+    }
+  },
+  "postgres": {
+    "sider_drug_names": 1430,
+    "sider_drug_atc": 1560,
+    "sider_side_effects": 309849,
+    "sider_side_effect_freq": 291632,
+    "onsides_product_label": 59515,
+    "onsides_product_adverse_effect": 28126418,
+    "onsides_product_to_rxnorm": 94608,
+    "onsides_vocab_meddra": 7177,
+    "onsides_vocab_rxnorm_ingredient": 2562,
+    "onsides_vocab_rxnorm_ingredient_to_product": 11590,
+    "onsides_vocab_rxnorm_product": 18594,
+    "onsides_high_confidence": 663,
+    "drug_side_effects_clean": 158095
+  },
+  "neo4j": {
+    "nodes": {
+      "Drug": 3351,
+      "SideEffect": 6123,
+      "Disease": 5266
+    },
+    "relationships": {
+      "CAUSES": 158095,
+      "CAUSES_CONDITION": 9292,
+      "ASSOCIATED_WITH": 1217,
+      "MODEL_PREDICTED": 15687,
+      "TREATS_CONDITION": 203
+    },
+    "model_predicted": {
+      "CAUSES": {
+        "count": 15596,
+        "mean_confidence": 0.8716
+      },
+      "ASSOCIATED": {
+        "count": 91,
+        "mean_confidence": 0.6812
+      }
+    }
+  }
+}
