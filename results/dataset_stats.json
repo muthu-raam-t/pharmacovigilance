@@ -1,65 +1,65 @@
 {
   "train": {
-    "records": 5036,
+    "records": 4872,
     "by_source": {
-      "BC5CDR": 1219,
-      "ADE": 3345,
-      "BioRED": 472
+      "ADE": 3350,
+      "BC5CDR": 1209,
+      "BioRED": 313
     },
     "entities": {
-      "Chemical": 20398,
-      "Disease": 19359,
-      "Gene": 5296,
-      "Variant": 1150,
-      "Organism": 1773,
-      "CellLine": 138
+      "Chemical": 17628,
+      "Disease": 17880,
+      "Organism": 1083,
+      "Gene": 4702,
+      "Variant": 1111,
+      "CellLine": 131
     },
     "relations": {
-      "CAUSES": 23967,
-      "ASSOCIATED": 25703,
-      "TREATS": 1932
+      "CAUSES": 20871,
+      "ASSOCIATED": 18600,
+      "TREATS": 618
     }
   },
   "val": {
-    "records": 629,
+    "records": 609,
     "by_source": {
-      "ADE": 423,
-      "BC5CDR": 140,
-      "BioRED": 66
+      "ADE": 418,
+      "BC5CDR": 145,
+      "BioRED": 46
     },
     "entities": {
-      "Chemical": 2404,
-      "Disease": 2334,
-      "Gene": 753,
-      "Organism": 201,
-      "Variant": 131,
-      "CellLine": 24
+      "Chemical": 2099,
+      "Disease": 2191,
+      "Gene": 698,
+      "CellLine": 22,
+      "Variant": 116,
+      "Organism": 128
     },
     "relations": {
-      "CAUSES": 2726,
-      "ASSOCIATED": 3336,
-      "TREATS": 310
+      "CAUSES": 2499,
+      "ASSOCIATED": 2491,
+      "TREATS": 111
     }
   },
   "test": {
-    "records": 629,
+    "records": 608,
     "by_source": {
-      "ADE": 426,
-      "BC5CDR": 141,
-      "BioRED": 62
+      "BC5CDR": 146,
+      "ADE": 425,
+      "BioRED": 37
     },
     "entities": {
-      "Chemical": 2377,
-      "Disease": 2312,
-      "Organism": 210,
-      "Gene": 646,
-      "Variant": 94,
+      "Chemical": 2049,
+      "Disease": 2079,
+      "Gene": 550,
+      "Variant": 101,
+      "Organism": 124,
       "CellLine": 13
     },
     "relations": {
-      "CAUSES": 2808,
-      "ASSOCIATED": 2427,
-      "TREATS": 281
+      "CAUSES": 2384,
+      "ASSOCIATED": 1563,
+      "TREATS": 27
     }
   }
 }
